@@ -1,0 +1,884 @@
+{
+  "$schema": "./catalog-schema.json",
+  "version": "0.1.0",
+  "source": "CEN Workshop Agreement CWA SITAC:2023 — Management of forest fire incidents – SITAC-based symbology",
+  "colors": {
+    "black": {
+      "hex": "#000000",
+      "meaning": "Generic"
+    },
+    "green": {
+      "hex": "#00A651",
+      "meaning": "Rescue / Evacuation"
+    },
+    "blue": {
+      "hex": "#0072BC",
+      "meaning": "Water"
+    },
+    "red": {
+      "hex": "#ED1C24",
+      "meaning": "Fire"
+    },
+    "orange": {
+      "hex": "#F7941D",
+      "meaning": "CBRNe"
+    }
+  },
+  "lineStyles": {
+    "solid": "Running / ongoing action",
+    "dashed": "Planned action"
+  },
+  "categories": [
+    {
+      "id": "operating-area",
+      "name": "Operating Area",
+      "cwaSection": "5.4.1",
+      "cwaTable": "A.1",
+      "symbols": [
+        {
+          "id": "sector-delimitation",
+          "name": "Delimitation of operational sectors",
+          "cwaSection": "5.4.1.1",
+          "type": "line",
+          "color": "black",
+          "description": "Dashed-dot line used to define areas of operation for coordination of teams.",
+          "file": "operating-area/sector-delimitation",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "road-normal",
+          "name": "Road with normal access",
+          "cwaSection": "5.4.1.3",
+          "type": "line",
+          "color": "black",
+          "description": "Two bold parallel continuous lines. Rural/forest road allowing access to all vehicle types.",
+          "file": "operating-area/road-normal",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "road-limited",
+          "name": "Road with limited access",
+          "cwaSection": "5.4.1.4",
+          "type": "line",
+          "color": "black",
+          "description": "Straight line on top, parallel dashed line at bottom. Unpaved or narrow road for small/light/off-road vehicles only.",
+          "file": "operating-area/road-limited",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "road-oneway",
+          "name": "One way road",
+          "cwaSection": "5.4.1.4.1",
+          "type": "line",
+          "color": "black",
+          "description": "Straight line (road) with parallel line ending in arrow showing valid direction.",
+          "file": "operating-area/road-oneway",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "road-closed",
+          "name": "Road closed",
+          "cwaSection": "5.4.1.4.2",
+          "type": "line",
+          "color": "black",
+          "description": "X sign crossing the straight line of the road that is closed.",
+          "file": "operating-area/road-closed",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "slope-slight",
+          "name": "Slight slope (0-10%)",
+          "cwaSection": "5.4.1.5.1",
+          "type": "point",
+          "color": "black",
+          "description": "Downward arrow with 1 perpendicular dash at tail.",
+          "file": "operating-area/slope-slight",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "slope-moderate",
+          "name": "Moderate slope (11-30%)",
+          "cwaSection": "5.4.1.5.2",
+          "type": "point",
+          "color": "black",
+          "description": "Downward arrow with 2 perpendicular dashes at tail.",
+          "file": "operating-area/slope-moderate",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "slope-steep",
+          "name": "Steep slope (>30%)",
+          "cwaSection": "5.4.1.5.3",
+          "type": "point",
+          "color": "black",
+          "description": "Downward arrow with 3 perpendicular dashes at tail.",
+          "file": "operating-area/slope-steep",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "powerline-on",
+          "name": "Power line on (active)",
+          "cwaSection": "5.4.1.6.1",
+          "type": "line",
+          "color": "black",
+          "description": "Line with lightning bolt (blitz) sign on the electricity network.",
+          "file": "operating-area/powerline-on",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "powerline-off",
+          "name": "Power line off (deactivated)",
+          "cwaSection": "5.4.1.6.2",
+          "type": "line",
+          "color": "black",
+          "description": "Line with crossed-out lightning bolt (X over blitz) on the electricity network.",
+          "file": "operating-area/powerline-off",
+          "status": "draft",
+          "reviewNotes": ""
+        }
+      ]
+    },
+    {
+      "id": "water-points",
+      "name": "Water Points",
+      "cwaSection": "5.4.2",
+      "cwaTable": "A.1",
+      "symbols": [
+        {
+          "id": "water-ground",
+          "name": "Water point for ground vehicles",
+          "cwaSection": "5.4.2.1",
+          "type": "point",
+          "color": "blue",
+          "description": "Blue solid circle. Point where ground vehicles can pump water.",
+          "emsiCode": "/FAC/WATFIR",
+          "file": "water-points/water-ground",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "water-helicopter",
+          "name": "Water point for helicopters",
+          "cwaSection": "5.4.2.2",
+          "type": "point",
+          "color": "blue",
+          "description": "Circle divided into quarters; two vertical quarters blue, two horizontal quarters white.",
+          "emsiCode": "/FAC/WATFIR",
+          "file": "water-points/water-helicopter",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "water-airplane",
+          "name": "Water point for airplanes",
+          "cwaSection": "5.4.2.3",
+          "type": "point",
+          "color": "blue",
+          "description": "Blue circle with white horizontal rectangle in the middle.",
+          "emsiCode": "/FAC/WATFIR",
+          "file": "water-points/water-airplane",
+          "status": "approved",
+          "reviewNotes": ""
+        }
+      ]
+    },
+    {
+      "id": "sensitive-points",
+      "name": "Sensitive Points & Dangers",
+      "cwaSection": "5.4.3",
+      "cwaTable": "A.1",
+      "symbols": [
+        {
+          "id": "helispot",
+          "name": "Helispot",
+          "cwaSection": "5.4.3",
+          "type": "point",
+          "color": "black",
+          "description": "Circle with black outline and white fill, containing letter H.",
+          "emsiCode": "/GEN/LA",
+          "file": "sensitive-points/helispot",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "obstacle-horizontal",
+          "name": "Horizontal/oblique flight obstacle",
+          "cwaSection": "5.4.3.1.1",
+          "type": "point",
+          "color": "black",
+          "description": "Black rectangle hanging from an oblique line. Cable car, overhead wires, ropeway, cableway.",
+          "emsiCode": "/DGR/OBSGEN",
+          "file": "sensitive-points/obstacle-horizontal",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "obstacle-vertical",
+          "name": "Vertical flight obstacle",
+          "cwaSection": "5.4.3.1.2",
+          "type": "point",
+          "color": "black",
+          "description": "Open isosceles triangle with bold dot at bottom. Poles, towers, antennas, cranes, wind turbines.",
+          "emsiCode": "/DGR/OBSGEN",
+          "file": "sensitive-points/obstacle-vertical",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "danger-fire",
+          "name": "Source of danger (fire-related)",
+          "cwaSection": "5.4.3.2",
+          "type": "point",
+          "color": "red",
+          "description": "Red solid-fill triangle with apex up.",
+          "file": "sensitive-points/danger-fire",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "sensitive-generic",
+          "name": "Generic sensitive point",
+          "cwaSection": "5.4.3.3.1",
+          "type": "point",
+          "color": "black",
+          "description": "Black triangle apex-down with container placeholder (X). Use G for Gas, E for Electric.",
+          "file": "sensitive-points/sensitive-generic",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "sensitive-cbrn",
+          "name": "CBRN sensitive point",
+          "cwaSection": "5.4.3.3.2",
+          "type": "point",
+          "color": "orange",
+          "description": "Orange triangle apex-down with container. C=Chemical, B=Biological, R=Radiological, N=Nuclear.",
+          "emsiCode": "/DGR/CHM, /DGR/RAD, /DGR/BIO, /DGR/NUKCNL",
+          "file": "sensitive-points/sensitive-cbrn",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "sensitive-fire",
+          "name": "Fire-related sensitive point",
+          "cwaSection": "5.4.3.3.3",
+          "type": "point",
+          "color": "red",
+          "description": "Red solid-fill triangle apex-down.",
+          "file": "sensitive-points/sensitive-fire",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "sensitive-human",
+          "name": "Human-related sensitive point",
+          "cwaSection": "5.4.3.3.4",
+          "type": "point",
+          "color": "green",
+          "description": "Green solid-fill triangle apex-down.",
+          "file": "sensitive-points/sensitive-human",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "sensitive-wui",
+          "name": "WUI sensitive point",
+          "cwaSection": "5.4.3.3.4",
+          "type": "point",
+          "color": "green",
+          "description": "Triangle apex-down with diagonal green and white stripe pattern fill. Wildland-urban interface.",
+          "file": "sensitive-points/sensitive-wui",
+          "status": "draft",
+          "reviewNotes": ""
+        }
+      ]
+    },
+    {
+      "id": "resources-means",
+      "name": "Resources and Means",
+      "cwaSection": "5.4.4",
+      "cwaTable": "A.2",
+      "symbols": [
+        {
+          "id": "ground-vehicle",
+          "name": "Generic vehicle",
+          "cwaSection": "5.4.4.2.1",
+          "type": "point",
+          "color": "black",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Plain rectangle. Generic ground vehicle.",
+          "emsiCode": "VEH",
+          "file": "resources-means/ground-vehicle",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "ground-unit",
+          "name": "Unit (fire fighter unit)",
+          "cwaSection": "5.4.4.2.1",
+          "type": "point",
+          "color": "black",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Rectangle with 1 vertical line on top. Smallest organizational element (3-7 firefighters).",
+          "emsiCode": "/HUM/UNIT",
+          "file": "resources-means/ground-unit",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "ground-group",
+          "name": "Group (squad)",
+          "cwaSection": "5.4.4.2.1",
+          "type": "point",
+          "color": "black",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Rectangle with 2 vertical lines on top. 2+ units.",
+          "file": "resources-means/ground-group",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "ground-column",
+          "name": "Column (set of groups)",
+          "cwaSection": "5.4.4.2.1",
+          "type": "point",
+          "color": "black",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Rectangle with 3 vertical lines on top. Several squads, largest organizational element.",
+          "file": "resources-means/ground-column",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "command-post",
+          "name": "Command post",
+          "cwaSection": "5.4.4.2.2",
+          "type": "point",
+          "color": "red",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Flag symbol containing letters CP in red. Wildfire management.",
+          "emsiCode": "/FAC/OPR/MOBLCP",
+          "file": "resources-means/command-post",
+          "status": "review",
+          "reviewNotes": "the text in this is not well middle aligned (vertical) "
+        },
+        {
+          "id": "law-enforcement",
+          "name": "Law enforcement authorities",
+          "cwaSection": "5.4.4.2.3",
+          "type": "point",
+          "color": "black",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Black rectangle with container text 'Pol'. Police.",
+          "emsiCode": "/HUM/UNIT/POL",
+          "file": "resources-means/law-enforcement",
+          "status": "draft",
+          "reviewNotes": "the text in this is not well middle aligned (vertical) "
+        },
+        {
+          "id": "health-services",
+          "name": "Emergency management services",
+          "cwaSection": "5.4.4.2.4",
+          "type": "point",
+          "color": "green",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Green rectangle with container text 'HEALTH'. Health care/rescue/ambulance.",
+          "emsiCode": "/VEH/EMG",
+          "file": "resources-means/health-services",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "aerial-airplane",
+          "name": "Aerial forces (airplanes)",
+          "cwaSection": "5.4.4.2.5",
+          "type": "point",
+          "color": "red",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Rectangle with two triangles (bowtie) connected at apexes horizontally, text NAME below. For airplanes.",
+          "emsiCode": "/VEH/AIR",
+          "file": "resources-means/aerial-airplane",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "aerial-helicopter",
+          "name": "Aerial forces (helicopters)",
+          "cwaSection": "5.4.4.2.5",
+          "type": "point",
+          "color": "red",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Rectangle with two triangles (bowtie) connected at apexes horizontally, text NAME below. For helicopters.",
+          "emsiCode": "/VEH/AIR/HEL",
+          "file": "resources-means/aerial-helicopter",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "transit-point",
+          "name": "Transit point",
+          "cwaSection": "5.4.4.2.6",
+          "type": "point",
+          "color": "black",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Circle with 'TP' text, horizontal arrows. Bottom half colored black when active.",
+          "emsiCode": "/GEN/TRSTRT",
+          "file": "resources-means/transit-point",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure",
+          "name": "Infrastructure",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Rectangle with solid line on top, container text (TYPE). MMP, VMP, MH, HSP, MOR, VET, REST, P, MEC, OIL, ELEC, FOAM, RET.",
+          "containers": [
+            "MMP",
+            "VMP",
+            "MH",
+            "HSP",
+            "MOR",
+            "VET",
+            "REST",
+            "P",
+            "MEC",
+            "OIL",
+            "ELEC",
+            "FOAM",
+            "RET"
+          ],
+          "file": "resources-means/infrastructure",
+          "status": "draft",
+          "reviewNotes": ""
+        }
+      ]
+    },
+    {
+      "id": "fire-evolution",
+      "name": "Fire Evolution & Weather",
+      "cwaSection": "5.4.5",
+      "cwaTable": "A.3",
+      "symbols": [
+        {
+          "id": "fire-outline",
+          "name": "Fire outline",
+          "cwaSection": "5.4.5.1",
+          "type": "area",
+          "color": "red",
+          "description": "Red polygon filled with light red. Outer boundaries of current burning area, labeled with surface in hectares.",
+          "emsiCode": "/FLAME",
+          "file": "fire-evolution/fire-outline",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-direction-main",
+          "name": "Main direction of fire propagation",
+          "cwaSection": "5.4.5.2.1",
+          "type": "line",
+          "color": "red",
+          "description": "Large solid red arrow. Head of the fire.",
+          "file": "fire-evolution/fire-direction-main",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-flank-fast",
+          "name": "Secondary fire flank (fast)",
+          "cwaSection": "5.4.5.2.2",
+          "type": "line",
+          "color": "red",
+          "description": "Arrow with red outline and red/white diagonal stripe pattern fill (45° lines).",
+          "file": "fire-evolution/fire-flank-fast",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-flank-slow",
+          "name": "Secondary fire flank (slow)",
+          "cwaSection": "5.4.5.2.3",
+          "type": "line",
+          "color": "red",
+          "description": "Arrow with red outline and white fill.",
+          "file": "fire-evolution/fire-flank-slow",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "ignition-point",
+          "name": "Ignition point / point of origin",
+          "cwaSection": "5.4.5.3",
+          "type": "point",
+          "color": "red",
+          "description": "Red solid-fill 5-pointed star.",
+          "file": "fire-evolution/ignition-point",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-front",
+          "name": "Fire front",
+          "cwaSection": "5.4.5.4",
+          "type": "line",
+          "color": "red",
+          "description": "Red polygon with pattern of red parallel lines (or solid red). Continuous flaming combustion in wind direction.",
+          "file": "fire-evolution/fire-front",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "wind-weak",
+          "name": "Wind direction weak (<19 km/h)",
+          "cwaSection": "5.4.5.5",
+          "type": "line",
+          "color": "black",
+          "description": "Arrow with 1 short line at tail, km/h label on top.",
+          "file": "fire-evolution/wind-weak",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "wind-moderate",
+          "name": "Wind direction moderate (20-38 km/h)",
+          "cwaSection": "5.4.5.5",
+          "type": "line",
+          "color": "black",
+          "description": "Arrow with 2 short lines at tail, km/h label on top.",
+          "file": "fire-evolution/wind-moderate",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "wind-strong",
+          "name": "Wind direction strong (39-61 km/h)",
+          "cwaSection": "5.4.5.5",
+          "type": "line",
+          "color": "black",
+          "description": "Arrow with 3 short lines at tail, km/h label on top.",
+          "file": "fire-evolution/wind-strong",
+          "status": "draft",
+          "reviewNotes": "almost right -  in the actual spec the middle line is horizontal (here the bottom line is horizontal)"
+        },
+        {
+          "id": "fire-type-ground",
+          "name": "Ground fire",
+          "cwaSection": "5.4.6.1",
+          "type": "point",
+          "color": "red",
+          "description": "Three lines from one point at ~15° apart. Small circle at end of each line; only bottom circle is red/filled.",
+          "file": "fire-evolution/fire-type-ground",
+          "status": "review",
+          "reviewNotes": "almost right -  in the actual spec the middle line is horizontal (here the bottom line is horizontal) -"
+        },
+        {
+          "id": "fire-type-surface",
+          "name": "Surface fire",
+          "cwaSection": "5.4.6.2",
+          "type": "point",
+          "color": "red",
+          "description": "Same as ground fire but middle circle is also red/filled.",
+          "file": "fire-evolution/fire-type-surface",
+          "status": "review",
+          "reviewNotes": "almost right -  in the actual spec the middle line is horizontal (here the bottom line is horizontal) - ALSO this is a Surface fire so only the middle should be coloured so in reality we need more icons for surface + ground fire (bottom + middle point filled). "
+        },
+        {
+          "id": "fire-type-crown",
+          "name": "Crown fire",
+          "cwaSection": "5.4.6.3",
+          "type": "point",
+          "color": "red",
+          "description": "Same as surface fire but top circle is also red/filled (all three circles filled).",
+          "file": "fire-evolution/fire-type-crown",
+          "status": "review",
+          "reviewNotes": "this is wrong, same issues as surface and ground, ONLY top should be filled for ONLY crown, 3 red dots mean surface + crown +ground are participating in the fire"
+        }
+      ]
+    },
+    {
+      "id": "firefighting-actions",
+      "name": "Firefighting Actions",
+      "cwaSection": "5.4.7",
+      "cwaTable": "A.4",
+      "symbols": [
+        {
+          "id": "aerial-water-heli",
+          "name": "Water drop (helicopters)",
+          "cwaSection": "5.4.7.1.1",
+          "type": "area",
+          "color": "blue",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Circle with blue outline. Dashed for planned, solid for ongoing.",
+          "file": "firefighting-actions/aerial-water-heli",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "aerial-retardant-heli",
+          "name": "Retardant drop (helicopters)",
+          "cwaSection": "5.4.7.1.2",
+          "type": "area",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Circle with red outline and diagonal red stripe pattern. Dashed for planned, solid for ongoing.",
+          "file": "firefighting-actions/aerial-retardant-heli",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "aerial-water-plane",
+          "name": "Water drop (airplanes)",
+          "cwaSection": "5.4.7.1.3",
+          "type": "area",
+          "color": "blue",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Ellipse with blue outline. Dashed for planned, solid for ongoing.",
+          "file": "firefighting-actions/aerial-water-plane",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "aerial-retardant-plane",
+          "name": "Long term retardant drop (airplanes)",
+          "cwaSection": "5.4.7.1.4",
+          "type": "area",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Ellipse with red outline and diagonal red stripe pattern. Dashed for planned, solid for ongoing.",
+          "file": "firefighting-actions/aerial-retardant-plane",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "recon",
+          "name": "Reconnaissance",
+          "cwaSection": "5.4.7.2.1",
+          "type": "line",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Red double elbow arrow (flag shape). Dashed for planned, solid for ongoing.",
+          "emsiCode": "/INT/RECCE",
+          "file": "firefighting-actions/recon",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "line-defence",
+          "name": "Fire defence in line",
+          "cwaSection": "5.4.7.2.2",
+          "type": "line",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Continuous triangles in a row. Red outline for planned, red solid fill for ongoing.",
+          "file": "firefighting-actions/line-defence",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "perimeter-defence",
+          "name": "Perimeter fire defence",
+          "cwaSection": "5.4.7.2.3",
+          "type": "area",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Continuous triangles forming a circle. Red outline for planned, red solid fill for ongoing.",
+          "file": "firefighting-actions/perimeter-defence",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "containment-attack",
+          "name": "Containment / mutual flank attack",
+          "cwaSection": "5.4.7.2.4",
+          "type": "line",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Three elbow arrows from same point. Red, dashed for planned, solid for ongoing.",
+          "file": "firefighting-actions/containment-attack",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "hotspot-attack",
+          "name": "Hot spotting / offensive action",
+          "cwaSection": "5.4.7.2.5",
+          "type": "line",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Red arrow. Dashed for planned, solid for ongoing.",
+          "file": "firefighting-actions/hotspot-attack",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "anchor-point",
+          "name": "Anchor point / safety line",
+          "cwaSection": "5.4.7.3.1",
+          "type": "line",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Continuous double-diamonds (two triangles joined at bottom). Red outline for planned, solid fill for ongoing.",
+          "file": "firefighting-actions/anchor-point",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "spot-ignition",
+          "name": "Spot ignition (controlled burn)",
+          "cwaSection": "5.4.7.3.2",
+          "type": "point",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Red circle with vertical arrow at bottom. Outline for planned, solid fill for ongoing.",
+          "file": "firefighting-actions/spot-ignition",
+          "status": "draft",
+          "reviewNotes": ""
+        },
+        {
+          "id": "line-ignition",
+          "name": "Line ignition (controlled burn)",
+          "cwaSection": "5.4.7.3.3",
+          "type": "line",
+          "color": "red",
+          "variants": [
+            "planned",
+            "ongoing"
+          ],
+          "description": "Red block elbow arrow. Outline for planned, solid fill for ongoing.",
+          "file": "firefighting-actions/line-ignition",
+          "status": "draft",
+          "reviewNotes": ""
+        }
+      ]
+    },
+    {
+      "id": "evacuation",
+      "name": "Evacuation",
+      "cwaSection": "5.4.7.4",
+      "cwaTable": "A.4",
+      "symbols": [
+        {
+          "id": "evacuation",
+          "name": "Evacuation area",
+          "cwaSection": "5.4.7.4.1",
+          "type": "point",
+          "color": "green",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Green circle with 'Ev' text. Bottom half green when active.",
+          "emsiCode": "/RSC/MEDEVC, /POL/EVAC",
+          "file": "evacuation/evacuation",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "escape-route",
+          "name": "Escape route",
+          "cwaSection": "5.4.7.4.2",
+          "type": "line",
+          "color": "green",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Green arrow. Single arrowhead for planned, double arrowheads for active.",
+          "emsiCode": "/GEN/SAFERT",
+          "file": "evacuation/escape-route",
+          "status": "draft",
+          "reviewNotes": "NOT good enough "
+        },
+        {
+          "id": "safe-zone",
+          "name": "Safe zone",
+          "cwaSection": "5.4.7.4.3",
+          "type": "point",
+          "color": "green",
+          "variants": [
+            "planned",
+            "active"
+          ],
+          "description": "Green circle with 'SZ' text. Bottom half green when active.",
+          "emsiCode": "/GEN/SAFZ",
+          "file": "evacuation/safe-zone",
+          "status": "approved",
+          "reviewNotes": ""
+        }
+      ]
+    }
+  ]
+}

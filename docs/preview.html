@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITAC Symbol Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #aaaaaa;
+            margin-bottom: 30px;
+        }
+
+        .color-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .color-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            border: 2px solid #ffffff;
+        }
+
+        /* SITAC Colors */
+        .color-red { background-color: #E74C3C; }
+        .color-orange { background-color: #E67E22; }
+        .color-green { background-color: #27AE60; }
+        .color-blue { background-color: #3498DB; }
+        .color-purple { background-color: #9B59B6; }
+
+        .category-section {
+            margin-bottom: 60px;
+        }
+
+        .category-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3a3a5e;
+            letter-spacing: -0.5px;
+        }
+
+        .symbols-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 25px;
+        }
+
+        @media (max-width: 1200px) {
+            .symbols-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .symbols-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 15px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .category-title {
+                font-size: 22px;
+            }
+        }
+
+        .symbol-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .symbol-display {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #f0f0f0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .symbol-display:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .symbol-display img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .symbol-name {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #dddddd;
+            text-align: center;
+            word-break: break-word;
+            max-width: 110px;
+            line-height: 1.3;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            header {
+                margin-bottom: 30px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .symbols-grid {
+                grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+                gap: 12px;
+            }
+
+            .symbol-display img {
+                width: 52px;
+                height: 52px;
+            }
+
+            .symbol-name {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SITAC Symbol Library</h1>
+            <p class="subtitle">Comprehensive CWA Standard Symbol Reference</p>
+
+            <div class="color-legend">
+                <div class="color-swatch">
+                    <div class="color-box color-red"></div>
+                    <span>Red (Fire/Threat)</span>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box color-orange"></div>
+                    <span>Orange (Warning)</span>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box color-green"></div>
+                    <span>Green (Safe/Resources)</span>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box color-blue"></div>
+                    <span>Blue (Infrastructure)</span>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box color-purple"></div>
+                    <span>Purple (Special)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Operating Area -->
+        <section class="category-section">
+            <h2 class="category-title">Operating Area</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/sector-delimitation.svg" alt="sector-delimitation">
+                    </div>
+                    <div class="symbol-name">sector-delimitation</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/road-normal.svg" alt="road-normal">
+                    </div>
+                    <div class="symbol-name">road-normal</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/road-limited.svg" alt="road-limited">
+                    </div>
+                    <div class="symbol-name">road-limited</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/road-oneway.svg" alt="road-oneway">
+                    </div>
+                    <div class="symbol-name">road-oneway</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/road-closed.svg" alt="road-closed">
+                    </div>
+                    <div class="symbol-name">road-closed</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/slope-slight.svg" alt="slope-slight">
+                    </div>
+                    <div class="symbol-name">slope-slight</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/slope-moderate.svg" alt="slope-moderate">
+                    </div>
+                    <div class="symbol-name">slope-moderate</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/slope-steep.svg" alt="slope-steep">
+                    </div>
+                    <div class="symbol-name">slope-steep</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/powerline-on.svg" alt="powerline-on">
+                    </div>
+                    <div class="symbol-name">powerline-on</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/operating-area/powerline-off.svg" alt="powerline-off">
+                    </div>
+                    <div class="symbol-name">powerline-off</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Water Points -->
+        <section class="category-section">
+            <h2 class="category-title">Water Points</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/water-points/water-ground.svg" alt="water-ground">
+                    </div>
+                    <div class="symbol-name">water-ground</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/water-points/water-helicopter.svg" alt="water-helicopter">
+                    </div>
+                    <div class="symbol-name">water-helicopter</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/water-points/water-airplane.svg" alt="water-airplane">
+                    </div>
+                    <div class="symbol-name">water-airplane</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sensitive Points -->
+        <section class="category-section">
+            <h2 class="category-title">Sensitive Points</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/helispot.svg" alt="helispot">
+                    </div>
+                    <div class="symbol-name">helispot</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/obstacle-horizontal.svg" alt="obstacle-horizontal">
+                    </div>
+                    <div class="symbol-name">obstacle-horizontal</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/obstacle-vertical.svg" alt="obstacle-vertical">
+                    </div>
+                    <div class="symbol-name">obstacle-vertical</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/danger-fire.svg" alt="danger-fire">
+                    </div>
+                    <div class="symbol-name">danger-fire</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/sensitive-generic.svg" alt="sensitive-generic">
+                    </div>
+                    <div class="symbol-name">sensitive-generic</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/sensitive-cbrn.svg" alt="sensitive-cbrn">
+                    </div>
+                    <div class="symbol-name">sensitive-cbrn</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/sensitive-fire.svg" alt="sensitive-fire">
+                    </div>
+                    <div class="symbol-name">sensitive-fire</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/sensitive-human.svg" alt="sensitive-human">
+                    </div>
+                    <div class="symbol-name">sensitive-human</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/sensitive-points/sensitive-wui.svg" alt="sensitive-wui">
+                    </div>
+                    <div class="symbol-name">sensitive-wui</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources & Means -->
+        <section class="category-section">
+            <h2 class="category-title">Resources & Means</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/ground-vehicle.svg" alt="ground-vehicle">
+                    </div>
+                    <div class="symbol-name">ground-vehicle</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/ground-unit.svg" alt="ground-unit">
+                    </div>
+                    <div class="symbol-name">ground-unit</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/ground-group.svg" alt="ground-group">
+                    </div>
+                    <div class="symbol-name">ground-group</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/ground-column.svg" alt="ground-column">
+                    </div>
+                    <div class="symbol-name">ground-column</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/command-post.svg" alt="command-post">
+                    </div>
+                    <div class="symbol-name">command-post</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/law-enforcement.svg" alt="law-enforcement">
+                    </div>
+                    <div class="symbol-name">law-enforcement</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/health-services.svg" alt="health-services">
+                    </div>
+                    <div class="symbol-name">health-services</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/aerial-airplane.svg" alt="aerial-airplane">
+                    </div>
+                    <div class="symbol-name">aerial-airplane</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/aerial-helicopter.svg" alt="aerial-helicopter">
+                    </div>
+                    <div class="symbol-name">aerial-helicopter</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/transit-point.svg" alt="transit-point">
+                    </div>
+                    <div class="symbol-name">transit-point</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/resources-means/infrastructure.svg" alt="infrastructure">
+                    </div>
+                    <div class="symbol-name">infrastructure</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fire Evolution -->
+        <section class="category-section">
+            <h2 class="category-title">Fire Evolution</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-outline.svg" alt="fire-outline">
+                    </div>
+                    <div class="symbol-name">fire-outline</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-direction-main.svg" alt="fire-direction-main">
+                    </div>
+                    <div class="symbol-name">fire-direction-main</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-flank-fast.svg" alt="fire-flank-fast">
+                    </div>
+                    <div class="symbol-name">fire-flank-fast</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-flank-slow.svg" alt="fire-flank-slow">
+                    </div>
+                    <div class="symbol-name">fire-flank-slow</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/ignition-point.svg" alt="ignition-point">
+                    </div>
+                    <div class="symbol-name">ignition-point</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-front.svg" alt="fire-front">
+                    </div>
+                    <div class="symbol-name">fire-front</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/wind-weak.svg" alt="wind-weak">
+                    </div>
+                    <div class="symbol-name">wind-weak</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/wind-moderate.svg" alt="wind-moderate">
+                    </div>
+                    <div class="symbol-name">wind-moderate</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/wind-strong.svg" alt="wind-strong">
+                    </div>
+                    <div class="symbol-name">wind-strong</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-type-ground.svg" alt="fire-type-ground">
+                    </div>
+                    <div class="symbol-name">fire-type-ground</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-type-surface.svg" alt="fire-type-surface">
+                    </div>
+                    <div class="symbol-name">fire-type-surface</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/fire-evolution/fire-type-crown.svg" alt="fire-type-crown">
+                    </div>
+                    <div class="symbol-name">fire-type-crown</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Firefighting Actions -->
+        <section class="category-section">
+            <h2 class="category-title">Firefighting Actions</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/aerial-water-heli.svg" alt="aerial-water-heli">
+                    </div>
+                    <div class="symbol-name">aerial-water-heli</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/aerial-retardant-heli.svg" alt="aerial-retardant-heli">
+                    </div>
+                    <div class="symbol-name">aerial-retardant-heli</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/aerial-water-plane.svg" alt="aerial-water-plane">
+                    </div>
+                    <div class="symbol-name">aerial-water-plane</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/aerial-retardant-plane.svg" alt="aerial-retardant-plane">
+                    </div>
+                    <div class="symbol-name">aerial-retardant-plane</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/recon.svg" alt="recon">
+                    </div>
+                    <div class="symbol-name">recon</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/line-defence.svg" alt="line-defence">
+                    </div>
+                    <div class="symbol-name">line-defence</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/perimeter-defence.svg" alt="perimeter-defence">
+                    </div>
+                    <div class="symbol-name">perimeter-defence</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/containment-attack.svg" alt="containment-attack">
+                    </div>
+                    <div class="symbol-name">containment-attack</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/hotspot-attack.svg" alt="hotspot-attack">
+                    </div>
+                    <div class="symbol-name">hotspot-attack</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/anchor-point.svg" alt="anchor-point">
+                    </div>
+                    <div class="symbol-name">anchor-point</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/spot-ignition.svg" alt="spot-ignition">
+                    </div>
+                    <div class="symbol-name">spot-ignition</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/firefighting-actions/line-ignition.svg" alt="line-ignition">
+                    </div>
+                    <div class="symbol-name">line-ignition</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evacuation -->
+        <section class="category-section">
+            <h2 class="category-title">Evacuation</h2>
+            <div class="symbols-grid">
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/evacuation/evacuation.svg" alt="evacuation">
+                    </div>
+                    <div class="symbol-name">evacuation</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/evacuation/escape-route.svg" alt="escape-route">
+                    </div>
+                    <div class="symbol-name">escape-route</div>
+                </div>
+                <div class="symbol-card">
+                    <div class="symbol-display">
+                        <img src="../svg/evacuation/safe-zone.svg" alt="safe-zone">
+                    </div>
+                    <div class="symbol-name">safe-zone</div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Copyrighted source material — do not distribute
+reference/
+*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+.cache/
+
+# Build artifacts
+*.log
+
+# Sprite build output (regenerated from SVGs)
+maplib/sprites/*.png
+maplib/sprites/*.json

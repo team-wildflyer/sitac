@@ -1,0 +1,14 @@
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Six triangles pointing outward at 60-degree intervals -->
+  <path d="M32,12 L36,22 L28,22 Z" fill="none" stroke="#ED1C24" stroke-width="2.5"/>
+  <!-- 60 degrees -->
+  <path d="M48.4,16 L48.4,26 L41.2,21 Z" fill="none" stroke="#ED1C24" stroke-width="2.5"/>
+  <!-- 120 degrees -->
+  <path d="M48.4,48 L41.2,43 L48.4,38 Z" fill="none" stroke="#ED1C24" stroke-width="2.5"/>
+  <!-- 180 degrees -->
+  <path d="M32,52 L28,42 L36,42 Z" fill="none" stroke="#ED1C24" stroke-width="2.5"/>
+  <!-- 240 degrees -->
+  <path d="M15.6,48 L22.8,43 L15.6,38 Z" fill="none" stroke="#ED1C24" stroke-width="2.5"/>
+  <!-- 300 degrees -->
+  <path d="M15.6,16 L15.6,26 L22.8,21 Z" fill="none" stroke="#ED1C24" stroke-width="2.5"/>
+</svg>

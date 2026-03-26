@@ -1,0 +1,47 @@
+{
+  "name": "sitac-maps",
+  "version": "0.1.0",
+  "description": "SITAC wildfire symbology for Mapbox GL JS and MapLibre GL JS",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "sprites"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:sprites": "node scripts/generate-sprites.js",
+    "dev": "node scripts/dev-server.js",
+    "prepublishOnly": "npm run build:sprites && npm run build"
+  },
+  "keywords": [
+    "sitac",
+    "mapbox",
+    "maplibre",
+    "wildfire",
+    "symbology",
+    "gis",
+    "fire",
+    "emergency"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/team-wildflyer/sitac.git"
+  },
+  "peerDependencies": {
+    "maplibre-gl": ">=2.0.0 || >=3.0.0 || >=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "maplibre-gl": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@maptiler/sdk": "^2.0.0"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}

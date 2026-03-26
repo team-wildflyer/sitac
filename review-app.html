@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITAC Symbol Review</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --card: #1a1d27;
+      --border: #2a2e3a;
+      --text: #e4e4e7;
+      --muted: #8b8d98;
+      --dim: #555;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+      line-height: 1.5;
+    }
+
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(17,19,24,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .header h1 { font-size: 18px; font-weight: 700; white-space: nowrap; }
+    .progress-bar {
+      flex: 1; min-width: 150px; height: 8px;
+      background: var(--card); border-radius: 4px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+    .progress-fill.green { background: var(--green); }
+    .progress-text { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .save-indicator {
+      font-size: 11px; padding: 4px 10px; border-radius: 12px;
+      background: var(--green); color: #000; opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .save-indicator.show { opacity: 1; }
+    .save-indicator.error { background: var(--red); color: #fff; }
+
+    .filters {
+      padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      padding: 5px 12px; border-radius: 16px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 12px; cursor: pointer;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--muted); }
+    .filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .filter-btn .badge {
+      display: inline-block; background: rgba(255,255,255,0.15);
+      padding: 1px 6px; border-radius: 8px; font-size: 10px; margin-left: 4px;
+    }
+
+    .review-list { padding: 16px 24px; max-width: 1100px; margin: 0 auto; }
+
+    .category-divider {
+      font-size: 14px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px;
+      padding: 24px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+
+    .review-card {
+      display: grid; grid-template-columns: 100px 100px 1fr auto;
+      gap: 20px; align-items: center;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 20px; margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+    .review-card.approved { border-color: var(--green); }
+    .review-card.review { border-color: var(--amber); }
+    .review-card.draft { border-color: var(--border); }
+
+    .img-box {
+      width: 80px; height: 80px; background: #f5f5f5;
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; position: relative;
+    }
+    .img-box img { max-width: 60px; max-height: 60px; object-fit: contain; }
+    .img-box .label {
+      position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; color: var(--dim); text-transform: uppercase;
+      letter-spacing: 0.5px; white-space: nowrap;
+    }
+    .img-box.ref-box { background: #fff; border: 1px solid #ddd; }
+
+    .info { min-width: 0; }
+    .info .sym-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .info .sym-id { font-family: 'SF Mono', monospace; font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+    .info .sym-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .info .sym-meta { margin-top: 6px; font-size: 11px; color: var(--dim); }
+
+    .status-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 10px;
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-left: 8px;
+    }
+    .status-badge.draft { background: var(--border); color: var(--muted); }
+    .status-badge.review { background: var(--amber); color: #000; }
+    .status-badge.approved { background: var(--green); color: #000; }
+
+    .actions { display: flex; flex-direction: column; gap: 6px; min-width: 120px; }
+    .action-btn {
+      padding: 6px 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--muted); font-size: 12px; cursor: pointer;
+      text-align: center; transition: all 0.15s;
+    }
+    .action-btn:hover { color: var(--text); }
+    .action-btn.approve:hover, .action-btn.approve.selected { background: var(--green); border-color: var(--green); color: #fff; }
+    .action-btn.needs-work:hover, .action-btn.needs-work.selected { background: var(--red); border-color: var(--red); color: #fff; }
+    .action-btn.set-review:hover, .action-btn.set-review.selected { background: var(--amber); border-color: var(--amber); color: #000; }
+
+    .note-input {
+      width: 100%; margin-top: 6px; padding: 6px 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); font-size: 12px;
+      font-family: inherit; resize: vertical; min-height: 32px;
+    }
+    .note-input:focus { outline: none; border-color: var(--amber); }
+    .note-input::placeholder { color: var(--dim); }
+
+    .loading {
+      display: flex; align-items: center; justify-content: center;
+      height: 200px; color: var(--muted); font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .review-card { grid-template-columns: 70px 70px 1fr; gap: 12px; }
+      .actions { grid-column: 1 / -1; flex-direction: row; }
+      .img-box { width: 64px; height: 64px; }
+      .img-box img { max-width: 48px; max-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>SITAC Symbol Review</h1>
+  <div class="progress-bar"><div class="progress-fill green" id="progressFill"></div></div>
+  <div class="progress-text" id="progressText">Loading...</div>
+  <div class="save-indicator" id="saveIndicator">Saved</div>
+</div>
+
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-filter="all">All <span class="badge" id="countAll">0</span></button>
+  <button class="filter-btn" data-filter="draft">Draft <span class="badge" id="countDraft">0</span></button>
+  <button class="filter-btn" data-filter="review">Review <span class="badge" id="countReview">0</span></button>
+  <button class="filter-btn" data-filter="approved">Approved <span class="badge" id="countApproved">0</span></button>
+</div>
+
+<div class="review-list" id="reviewList">
+  <div class="loading">Loading catalog...</div>
+</div>
+
+<script>
+let catalog = null;
+let activeFilter = 'all';
+let saveTimeout = null;
+let pendingUpdates = {};
+
+async function loadCatalog() {
+  try {
+    const res = await fetch('/api/catalog');
+    catalog = await res.json();
+    render();
+  } catch (err) {
+    // Fallback: try loading catalog.json directly (for static file serving)
+    try {
+      const res = await fetch('catalog.json');
+      catalog = await res.json();
+      render();
+    } catch (err2) {
+      document.getElementById('reviewList').innerHTML =
+        '<div class="loading">Failed to load catalog. Run: node server.js</div>';
+    }
+  }
+}
+
+async function saveUpdates(updates) {
+  // Batch updates: accumulate then save after 500ms debounce
+  Object.assign(pendingUpdates, updates);
+
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(async () => {
+    const toSave = { ...pendingUpdates };
+    pendingUpdates = {};
+
+    try {
+      const res = await fetch('/api/catalog', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(toSave)
+      });
+      const result = await res.json();
+      if (result.ok) {
+        showSaveIndicator('Saved', false);
+      } else {
+        showSaveIndicator('Save failed', true);
+      }
+    } catch (err) {
+      showSaveIndicator('Server offline', true);
+    }
+  }, 500);
+}
+
+function showSaveIndicator(text, isError) {
+  const el = document.getElementById('saveIndicator');
+  el.textContent = text;
+  el.classList.toggle('error', isError);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+function setStatus(symbolId, newStatus) {
+  for (const cat of catalog.categories) {
+    for (const sym of cat.symbols) {
+      if (sym.id === symbolId) {
+        sym.status = newStatus;
+        saveUpdates({ [symbolId]: { status: newStatus } });
+        render();
+        return;
+      }
+    }
+  }
+}
+
+function setNotes(symbolId, notes) {
+  for (const cat of catalog.categories) {
+    for (const sym of cat.symbols) {
+      if (sym.id === symbolId) {
+        sym.reviewNotes = notes;
+        saveUpdates({ [symbolId]: { reviewNotes: notes } });
+        return;
+      }
+    }
+  }
+}
+
+function allSymbols() {
+  return catalog.categories.flatMap(c => c.symbols.map(s => ({ ...s, catId: c.id, catName: c.name })));
+}
+
+function render() {
+  if (!catalog) return;
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+
+  catalog.categories.forEach(cat => {
+    const syms = cat.symbols.filter(s => {
+      if (activeFilter === 'all') return true;
+      return s.status === activeFilter;
+    });
+    if (syms.length === 0) return;
+
+    const divider = document.createElement('div');
+    divider.className = 'category-divider';
+    divider.textContent = cat.name + ` (${syms.length})`;
+    reviewList.appendChild(divider);
+
+    syms.forEach(sym => {
+      const card = document.createElement('div');
+      card.className = `review-card ${sym.status}`;
+      card.dataset.id = sym.id;
+
+      const statusBadge = `<span class="status-badge ${sym.status}">${sym.status}</span>`;
+
+      card.innerHTML = `
+        <div class="img-box ref-box" title="Rendered PNG">
+          <img src="symbols/png/128/${cat.id}/${sym.id}.png" alt="${sym.id} PNG"
+               onerror="this.parentElement.innerHTML='<span style=color:var(--dim);font-size:10px>no png</span>'">
+          <span class="label">PNG</span>
+        </div>
+        <div class="img-box" title="Source SVG">
+          <img src="symbols/svg/${cat.id}/${sym.id}.svg" alt="${sym.id} SVG">
+          <span class="label">SVG</span>
+        </div>
+        <div class="info">
+          <div class="sym-name">${sym.name} ${statusBadge}</div>
+          <div class="sym-id">${sym.id}</div>
+          <div class="sym-desc">${sym.description}</div>
+          <div class="sym-meta">CWA ${sym.cwaSection} &middot; ${sym.type} &middot; ${sym.color}</div>
+          <textarea class="note-input" placeholder="Review notes..." rows="1"
+            data-id="${sym.id}">${sym.reviewNotes || ''}</textarea>
+        </div>
+        <div class="actions">
+          <button class="action-btn approve ${sym.status === 'approved' ? 'selected' : ''}"
+            data-id="${sym.id}" data-action="approved">Approve</button>
+          <button class="action-btn set-review ${sym.status === 'review' ? 'selected' : ''}"
+            data-id="${sym.id}" data-action="review">Review</button>
+          <button class="action-btn needs-work ${sym.status === 'draft' ? 'selected' : ''}"
+            data-id="${sym.id}" data-action="draft">Draft</button>
+        </div>
+      `;
+      reviewList.appendChild(card);
+    });
+  });
+
+  // Event delegation for action buttons
+  reviewList.querySelectorAll('.action-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setStatus(btn.dataset.id, btn.dataset.action);
+    });
+  });
+
+  // Notes
+  reviewList.querySelectorAll('.note-input').forEach(textarea => {
+    textarea.addEventListener('input', (e) => {
+      setNotes(e.target.dataset.id, e.target.value);
+      e.target.style.height = 'auto';
+      e.target.style.height = e.target.scrollHeight + 'px';
+    });
+  });
+
+  updateCounts();
+}
+
+function updateCounts() {
+  const all = allSymbols();
+  const total = all.length;
+  let draft = 0, review = 0, approved = 0;
+  all.forEach(s => {
+    if (s.status === 'approved') approved++;
+    else if (s.status === 'review') review++;
+    else draft++;
+  });
+
+  document.getElementById('countAll').textContent = total;
+  document.getElementById('countDraft').textContent = draft;
+  document.getElementById('countReview').textContent = review;
+  document.getElementById('countApproved').textContent = approved;
+  document.getElementById('progressText').textContent = `${approved} / ${total} approved`;
+  document.getElementById('progressFill').style.width = (approved / total * 100).toFixed(0) + '%';
+}
+
+// Filters
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
+  // j/k to navigate could be added later
+});
+
+// Init
+loadCatalog();
+</script>
+</body>
+</html>

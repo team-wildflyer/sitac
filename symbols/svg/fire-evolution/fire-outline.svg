@@ -1,0 +1,5 @@
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" fill="transparent"/>
+  <path d="M16,24 Q12,32 18,42 Q24,52 36,48 Q48,44 50,34 Q52,24 44,18 Q36,14 24,16 Z" fill="#ED1C2444" stroke="#ED1C24" stroke-width="2"/>
+  <text x="32" y="36" fill="#ED1C24" font-size="8" font-family="Arial, sans-serif" text-anchor="middle">Surface ha</text>
+</svg>

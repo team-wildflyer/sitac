@@ -1,0 +1,17 @@
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" fill="transparent"/>
+  <!-- Three lines radiating from point at (12,52) -->
+  <!-- Bottom line: to (48,50), ~2 degrees up -->
+  <line x1="12" y1="52" x2="48" y2="50" stroke="#ED1C24" stroke-width="2"/>
+  <!-- Middle line: to (46,36), ~45 degrees up -->
+  <line x1="12" y1="52" x2="46" y2="36" stroke="#ED1C24" stroke-width="2"/>
+  <!-- Top line: to (42,20), ~75 degrees up -->
+  <line x1="12" y1="52" x2="42" y2="20" stroke="#ED1C24" stroke-width="2"/>
+
+  <!-- Bottom circle (filled red) -->
+  <circle cx="48" cy="50" r="4" fill="#ED1C24" stroke="#ED1C24" stroke-width="1"/>
+  <!-- Middle circle (filled red) -->
+  <circle cx="46" cy="36" r="4" fill="#ED1C24" stroke="#ED1C24" stroke-width="1"/>
+  <!-- Top circle (white with red outline) -->
+  <circle cx="42" cy="20" r="4" fill="white" stroke="#ED1C24" stroke-width="1"/>
+</svg>

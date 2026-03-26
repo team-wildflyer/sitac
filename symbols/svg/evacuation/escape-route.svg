@@ -1,0 +1,11 @@
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowheadRight" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#00A651"/>
+    </marker>
+    <marker id="arrowheadLeft" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto">
+      <polygon points="10 0, 0 3, 10 6" fill="#00A651"/>
+    </marker>
+  </defs>
+  <line x1="4" y1="32" x2="60" y2="32" stroke="#00A651" stroke-width="2.5" marker-end="url(#arrowheadRight)" marker-start="url(#arrowheadLeft)"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <marker id="arrowhead-down" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <polygon points="0 0, 10 5, 0 10" fill="#000000"/>
+    </marker>
+  </defs>
+  <line x1="32" y1="12" x2="32" y2="52" stroke="#000000" stroke-width="2" fill="none" marker-end="url(#arrowhead-down)"/>
+  <line x1="26" y1="12" x2="38" y2="12" stroke="#000000" stroke-width="2" fill="none"/>
+</svg>

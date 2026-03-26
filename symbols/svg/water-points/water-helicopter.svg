@@ -1,0 +1,8 @@
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <!-- White circle with blue outline as base -->
+  <circle cx="32" cy="32" r="24" stroke="#0072BC" stroke-width="2" fill="white"/>
+  <!-- Blue quarter-circle: top-right (0° to 90°) -->
+  <path d="M 32 32 L 56 32 A 24 24 0 0 1 32 8 Z" fill="#0072BC"/>
+  <!-- Blue quarter-circle: bottom-left (180° to 270°) -->
+  <path d="M 32 32 L 8 32 A 24 24 0 0 1 32 56 Z" fill="#0072BC"/>
+</svg>

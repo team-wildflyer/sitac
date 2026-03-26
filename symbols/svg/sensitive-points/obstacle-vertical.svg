@@ -1,0 +1,6 @@
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Open isosceles triangle -->
+  <polygon points="32,12 16,48 48,48" stroke="#000" stroke-width="2" fill="none"/>
+  <!-- Solid black circle at bottom -->
+  <circle cx="32" cy="52" r="3" fill="#000"/>
+</svg>

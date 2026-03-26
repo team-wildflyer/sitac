@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITAC Maps Demo — Wildfire Scenario</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+
+    .info-panel {
+      position: absolute; top: 10px; left: 10px; z-index: 1;
+      background: white; padding: 16px; border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2); max-width: 320px;
+    }
+    .info-panel h2 { margin: 0 0 6px 0; font-size: 16px; }
+    .info-panel p { margin: 0 0 8px 0; font-size: 13px; color: #555; line-height: 1.4; }
+
+    .legend {
+      display: grid; grid-template-columns: 24px 1fr; gap: 4px 8px;
+      align-items: center; font-size: 12px; color: #333;
+    }
+    .legend img { width: 24px; height: 24px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="info-panel">
+    <h2>SITAC Demo: Wildfire Scenario</h2>
+    <p>Hypothetical wildfire incident near Mt. Parnitha, Greece, showing SITAC symbology on MapLibre GL JS.</p>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+  <script>
+    const SPRITE_BASE = '/maplib/sprites/sitac';
+
+    // Load SITAC sprites into a MapLibre map
+    async function addSitacSprites(map) {
+      const ratio = window.devicePixelRatio >= 2 ? '2x' : '1x';
+      const pixelRatio = ratio === '2x' ? 2 : 1;
+
+      const [spriteJson, spriteImg] = await Promise.all([
+        fetch(`${SPRITE_BASE}@${ratio}.json`).then(r => r.json()),
+        fetch(`${SPRITE_BASE}@${ratio}.png`).then(r => r.blob()).then(b => createImageBitmap(b)),
+      ]);
+
+      for (const [id, def] of Object.entries(spriteJson)) {
+        const { x, y, width, height } = def;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(spriteImg, x, y, width, height, 0, 0, width, height);
+        const imageData = ctx.getImageData(0, 0, width, height);
+        if (!map.hasImage(id)) {
+          map.addImage(id, imageData, { pixelRatio });
+        }
+      }
+      console.log(`SITAC: loaded ${Object.keys(spriteJson).length} symbols (@${ratio})`);
+    }
+
+    // ─── SCENARIO DATA ───
+    // Hypothetical wildfire near Mt. Parnitha, Greece
+    const CENTER = [23.72, 38.17];
+
+    const fireOutline = {
+      type: 'Feature',
+      properties: { label: 'Fire area ~450 ha' },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[
+          [23.705, 38.175], [23.715, 38.185], [23.730, 38.188],
+          [23.745, 38.183], [23.748, 38.172], [23.740, 38.162],
+          [23.725, 38.158], [23.710, 38.163], [23.705, 38.175],
+        ]]
+      }
+    };
+
+    const scenarioPoints = {
+      type: 'FeatureCollection',
+      features: [
+        { type: 'Feature', properties: { sitac_symbol: 'ignition-point', label: 'Ignition point' },
+          geometry: { type: 'Point', coordinates: [23.725, 38.170] } },
+        { type: 'Feature', properties: { sitac_symbol: 'command-post', label: 'Command Post' },
+          geometry: { type: 'Point', coordinates: [23.695, 38.160] } },
+        { type: 'Feature', properties: { sitac_symbol: 'water-ground', label: 'Water point (ground)' },
+          geometry: { type: 'Point', coordinates: [23.700, 38.168] } },
+        { type: 'Feature', properties: { sitac_symbol: 'water-ground', label: 'Water point (ground)' },
+          geometry: { type: 'Point', coordinates: [23.752, 38.165] } },
+        { type: 'Feature', properties: { sitac_symbol: 'sensitive-fire', label: 'Fire sensitive area' },
+          geometry: { type: 'Point', coordinates: [23.750, 38.178] } },
+        { type: 'Feature', properties: { sitac_symbol: 'sensitive-human', label: 'Settlement at risk' },
+          geometry: { type: 'Point', coordinates: [23.755, 38.170] } },
+        { type: 'Feature', properties: { sitac_symbol: 'ground-unit', label: 'Unit Alpha' },
+          geometry: { type: 'Point', coordinates: [23.715, 38.190] } },
+        { type: 'Feature', properties: { sitac_symbol: 'ground-group', label: 'Group Bravo' },
+          geometry: { type: 'Point', coordinates: [23.740, 38.155] } },
+        { type: 'Feature', properties: { sitac_symbol: 'aerial-helicopter', label: 'HELI S64' },
+          geometry: { type: 'Point', coordinates: [23.710, 38.155] } },
+        { type: 'Feature', properties: { sitac_symbol: 'anchor-point', label: 'Safety line' },
+          geometry: { type: 'Point', coordinates: [23.745, 38.190] } },
+        { type: 'Feature', properties: { sitac_symbol: 'evacuation', label: 'Evacuation zone' },
+          geometry: { type: 'Point', coordinates: [23.760, 38.165] } },
+        { type: 'Feature', properties: { sitac_symbol: 'safe-zone', label: 'Safe zone' },
+          geometry: { type: 'Point', coordinates: [23.770, 38.158] } },
+        { type: 'Feature', properties: { sitac_symbol: 'wind-moderate', label: 'Wind 25 km/h NE' },
+          geometry: { type: 'Point', coordinates: [23.760, 38.190] } },
+        { type: 'Feature', properties: { sitac_symbol: 'road-closed', label: 'Road closed' },
+          geometry: { type: 'Point', coordinates: [23.735, 38.195] } },
+      ]
+    };
+
+    // ─── MAP ───
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+      center: CENTER,
+      zoom: 12.5,
+    });
+
+    map.on('load', async () => {
+      await addSitacSprites(map);
+
+      // Fire outline
+      map.addSource('fire-outline', { type: 'geojson', data: fireOutline });
+      map.addLayer({
+        id: 'fire-outline-fill', type: 'fill', source: 'fire-outline',
+        paint: { 'fill-color': '#ED1C24', 'fill-opacity': 0.15 }
+      });
+      map.addLayer({
+        id: 'fire-outline-border', type: 'line', source: 'fire-outline',
+        paint: { 'line-color': '#ED1C24', 'line-width': 2.5 }
+      });
+
+      // SITAC symbols
+      map.addSource('sitac-points', { type: 'geojson', data: scenarioPoints });
+      map.addLayer({
+        id: 'sitac-symbols', type: 'symbol', source: 'sitac-points',
+        layout: {
+          'icon-image': ['get', 'sitac_symbol'],
+          'icon-size': 0.6,
+          'icon-allow-overlap': true,
+          'text-field': ['get', 'label'],
+          'text-font': ['Open Sans Regular'],
+          'text-size': 11,
+          'text-offset': [0, 1.8],
+          'text-anchor': 'top',
+          'text-optional': true,
+        },
+        paint: {
+          'text-color': '#333',
+          'text-halo-color': '#fff',
+          'text-halo-width': 1.5,
+        }
+      });
+
+      // Click popup
+      map.on('click', 'sitac-symbols', (e) => {
+        const props = e.features[0].properties;
+        new maplibregl.Popup({ offset: 15 })
+          .setLngLat(e.lngLat)
+          .setHTML(`<strong>${props.label}</strong><br><code>${props.sitac_symbol}</code>`)
+          .addTo(map);
+      });
+      map.on('mouseenter', 'sitac-symbols', () => map.getCanvas().style.cursor = 'pointer');
+      map.on('mouseleave', 'sitac-symbols', () => map.getCanvas().style.cursor = '');
+
+      buildLegend();
+    });
+
+    function buildLegend() {
+      const legend = document.getElementById('legend');
+      const catMap = {
+        'ignition-point': 'fire-evolution', 'command-post': 'resources-means',
+        'water-ground': 'water-points', 'sensitive-fire': 'sensitive-points',
+        'evacuation': 'evacuation', 'anchor-point': 'firefighting-actions',
+        'road-closed': 'operating-area',
+      };
+      const items = [
+        ['ignition-point', 'Ignition point'],
+        ['command-post', 'Command post'],
+        ['water-ground', 'Water point'],
+        ['sensitive-fire', 'Fire sensitive'],
+        ['evacuation', 'Evacuation'],
+        ['anchor-point', 'Safety line'],
+        ['road-closed', 'Road closed'],
+      ];
+      items.forEach(([id, label]) => {
+        legend.innerHTML += `<img src="/symbols/svg/${catMap[id]}/${id}.svg" alt="${id}"><span>${label}</span>`;
+      });
+    }
+  </script>
+</body>
+</html>
