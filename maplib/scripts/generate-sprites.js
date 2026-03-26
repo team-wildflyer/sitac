@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 /**
- * Generate Mapbox/MapLibre compatible sprite sheets from SITAC SVGs.
+ * Generate SITAC symbol assets from SVGs:
  *
- * Produces:
- * - sprites/sitac@1x.png + sprites/sitac@1x.json
- * - sprites/sitac@2x.png + sprites/sitac@2x.json
+ * 1. Sprite sheets for web (MapLibre/Mapbox GL JS):
+ *    sprites/sitac@1x.png + .json, sprites/sitac@2x.png + .json
  *
- * Uses simple grid packing (symbols are all 64x64 viewBox).
+ * 2. Individual PNGs for React Native (@rnmapbox/maps):
+ *    individual/{id}.png (@1x), {id}@2x.png, {id}@3x.png
+ *
+ * 3. Metadata JSON for anchor points and categories:
+ *    sprites/sitac-metadata.json
  */
 
 const fs = require('fs');
@@ -14,21 +17,34 @@ const path = require('path');
 const sharp = require('sharp');
 
 const SYMBOLS_DIR = path.resolve(__dirname, '../../symbols/svg');
-const OUTPUT_DIR = path.resolve(__dirname, '../sprites');
+const CATALOG_PATH = path.resolve(__dirname, '../../catalog.json');
+const SPRITES_DIR = path.resolve(__dirname, '../sprites');
+const INDIVIDUAL_DIR = path.resolve(__dirname, '../individual');
 
-const SIZES = {
+// Web sprite sheet sizes
+const SPRITE_SIZES = {
   '1x': 48,
   '2x': 96,
 };
 
-async function main() {
-  console.log('Generating SITAC sprite sheets...');
-  console.log(`Source: ${SYMBOLS_DIR}`);
-  console.log(`Output: ${OUTPUT_DIR}`);
+// React Native individual icon sizes
+const INDIVIDUAL_SIZES = {
+  '': 48,       // @1x (no suffix)
+  '@2x': 96,    // @2x
+  '@3x': 144,   // @3x
+};
 
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+// Anchor points: most symbols are center-anchored (0.5).
+// Flags/poles are bottom-anchored, arrows anchor at tail.
+const ANCHOR_OVERRIDES = {
+  'command-post': { anchor: 'bottom-left' },
+  'spot-ignition': { anchor: 'bottom' },
+  'slope-slight': { anchor: 'center' },
+  'slope-moderate': { anchor: 'center' },
+  'slope-steep': { anchor: 'center' },
+};
 
-  // Collect all SVG files
+async function collectSymbols() {
   const categories = fs.readdirSync(SYMBOLS_DIR, { withFileTypes: true })
     .filter(d => d.isDirectory())
     .map(d => d.name)
@@ -46,13 +62,25 @@ async function main() {
       });
     }
   }
+  return { symbols, categories };
+}
 
-  console.log(`Found ${symbols.length} symbols across ${categories.length} categories`);
+async function renderSvg(svgPath, size) {
+  const svgData = fs.readFileSync(svgPath);
+  return sharp(svgData, { density: 300 })
+    .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+}
 
-  for (const [label, size] of Object.entries(SIZES)) {
+async function generateSpriteSheets(symbols) {
+  console.log('\n=== Sprite Sheets (web) ===');
+
+  fs.mkdirSync(SPRITES_DIR, { recursive: true });
+
+  for (const [label, size] of Object.entries(SPRITE_SIZES)) {
     console.log(`\nGenerating @${label} (${size}px per icon)...`);
 
-    // Grid layout: figure out how many columns
     const cols = Math.ceil(Math.sqrt(symbols.length));
     const rows = Math.ceil(symbols.length / cols);
     const sheetWidth = cols * size;
@@ -60,18 +88,11 @@ async function main() {
 
     console.log(`  Grid: ${cols}x${rows} = ${sheetWidth}x${sheetHeight}px`);
 
-    // Render each SVG to a PNG buffer at the target size
     const buffers = [];
     for (const sym of symbols) {
-      const svgData = fs.readFileSync(sym.path);
-      const png = await sharp(svgData, { density: 300 })
-        .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-        .png()
-        .toBuffer();
-      buffers.push(png);
+      buffers.push(await renderSvg(sym.path, size));
     }
 
-    // Composite all icons onto a single sheet
     const composites = buffers.map((buf, i) => ({
       input: buf,
       left: (i % cols) * size,
@@ -79,18 +100,12 @@ async function main() {
     }));
 
     const sheet = await sharp({
-      create: {
-        width: sheetWidth,
-        height: sheetHeight,
-        channels: 4,
-        background: { r: 0, g: 0, b: 0, alpha: 0 },
-      },
+      create: { width: sheetWidth, height: sheetHeight, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
     })
       .composite(composites)
       .png()
       .toBuffer();
 
-    // Build sprite JSON
     const pixelRatio = label === '2x' ? 2 : 1;
     const spriteJson = {};
     symbols.forEach((sym, i) => {
@@ -103,14 +118,78 @@ async function main() {
       };
     });
 
-    // Write outputs
-    const pngPath = path.join(OUTPUT_DIR, `sitac@${label}.png`);
-    const jsonPath = path.join(OUTPUT_DIR, `sitac@${label}.json`);
+    const pngPath = path.join(SPRITES_DIR, `sitac@${label}.png`);
+    const jsonPath = path.join(SPRITES_DIR, `sitac@${label}.json`);
     fs.writeFileSync(pngPath, sheet);
     fs.writeFileSync(jsonPath, JSON.stringify(spriteJson, null, 2) + '\n');
     console.log(`  Wrote ${pngPath} (${(sheet.length / 1024).toFixed(1)}KB)`);
     console.log(`  Wrote ${jsonPath}`);
   }
+}
+
+async function generateIndividualPngs(symbols) {
+  console.log('\n=== Individual PNGs (React Native) ===');
+
+  fs.mkdirSync(INDIVIDUAL_DIR, { recursive: true });
+
+  let count = 0;
+  for (const sym of symbols) {
+    for (const [suffix, size] of Object.entries(INDIVIDUAL_SIZES)) {
+      const png = await renderSvg(sym.path, size);
+      const filename = `${sym.id}${suffix}.png`;
+      fs.writeFileSync(path.join(INDIVIDUAL_DIR, filename), png);
+      count++;
+    }
+  }
+
+  console.log(`  Wrote ${count} files (${symbols.length} symbols x ${Object.keys(INDIVIDUAL_SIZES).length} sizes)`);
+  console.log(`  Output: ${INDIVIDUAL_DIR}`);
+}
+
+function generateMetadata(symbols) {
+  console.log('\n=== Metadata ===');
+
+  // Read catalog for extra info
+  let catalogSymbols = {};
+  try {
+    const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+    for (const cat of catalog.categories) {
+      for (const sym of cat.symbols) {
+        catalogSymbols[sym.id] = sym;
+      }
+    }
+  } catch (e) {
+    console.warn('  Warning: could not read catalog.json, using defaults');
+  }
+
+  const metadata = {};
+  for (const sym of symbols) {
+    const catSym = catalogSymbols[sym.id] || {};
+    const override = ANCHOR_OVERRIDES[sym.id] || {};
+
+    metadata[sym.id] = {
+      category: sym.category,
+      type: catSym.type || 'point',
+      color: catSym.color || 'black',
+      anchor: override.anchor || 'center',
+    };
+  }
+
+  const metaPath = path.join(SPRITES_DIR, 'sitac-metadata.json');
+  fs.writeFileSync(metaPath, JSON.stringify(metadata, null, 2) + '\n');
+  console.log(`  Wrote ${metaPath} (${Object.keys(metadata).length} symbols)`);
+}
+
+async function main() {
+  console.log('SITAC Asset Generator');
+  console.log(`Source: ${SYMBOLS_DIR}`);
+
+  const { symbols } = await collectSymbols();
+  console.log(`Found ${symbols.length} symbols`);
+
+  await generateSpriteSheets(symbols);
+  await generateIndividualPngs(symbols);
+  generateMetadata(symbols);
 
   console.log('\nDone!');
 }

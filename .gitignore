@@ -17,3 +17,4 @@ dist/
 # Sprite build output (regenerated from SVGs)
 maplib/sprites/*.png
 maplib/sprites/*.json
+maplib/individual/
