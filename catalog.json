@@ -174,8 +174,8 @@
           "description": "Circle divided into quarters; two vertical quarters blue, two horizontal quarters white.",
           "emsiCode": "/FAC/WATFIR",
           "file": "water-points/water-helicopter",
-          "status": "draft",
-          "reviewNotes": ""
+          "status": "review",
+          "reviewNotes": "the problem with is that the blue quarters are weird: they have an arched inset - I suspect that the 'arch' that should clip the inner blue triangle to match exactly the blue outer is arched in the wrong direction. (e.g.  for the top right blue quadrant, the line goes down first towards middle then to the right, rather than first towards the right then ending with vertical. "
         },
         {
           "id": "water-airplane",
@@ -383,8 +383,8 @@
           "description": "Flag symbol containing letters CP in red. Wildfire management.",
           "emsiCode": "/FAC/OPR/MOBLCP",
           "file": "resources-means/command-post",
-          "status": "review",
-          "reviewNotes": "the text in this is not well middle aligned (vertical) "
+          "status": "approved",
+          "reviewNotes": "better!"
         },
         {
           "id": "law-enforcement",
@@ -399,8 +399,8 @@
           "description": "Black rectangle with container text 'Pol'. Police.",
           "emsiCode": "/HUM/UNIT/POL",
           "file": "resources-means/law-enforcement",
-          "status": "draft",
-          "reviewNotes": "the text in this is not well middle aligned (vertical) "
+          "status": "approved",
+          "reviewNotes": "better!"
         },
         {
           "id": "health-services",
@@ -416,7 +416,7 @@
           "emsiCode": "/VEH/EMG",
           "file": "resources-means/health-services",
           "status": "draft",
-          "reviewNotes": ""
+          "reviewNotes": "font should be smaller (now exact fit with the box, we need like 4 px margin) "
         },
         {
           "id": "aerial-airplane",
@@ -431,8 +431,8 @@
           "description": "Rectangle with two triangles (bowtie) connected at apexes horizontally, text NAME below. For airplanes.",
           "emsiCode": "/VEH/AIR",
           "file": "resources-means/aerial-airplane",
-          "status": "draft",
-          "reviewNotes": ""
+          "status": "review",
+          "reviewNotes": "question to Claude: these icons need a dynamic text. NAME should be e.g. PH-TLS. Any idea how we can accommodate this in our lib ? I think at least we should make a new symbol that does NOT hard-code any text beneath but spatially accommodates it? "
         },
         {
           "id": "aerial-helicopter",
@@ -463,8 +463,8 @@
           "description": "Circle with 'TP' text, horizontal arrows. Bottom half colored black when active.",
           "emsiCode": "/GEN/TRSTRT",
           "file": "resources-means/transit-point",
-          "status": "draft",
-          "reviewNotes": ""
+          "status": "review",
+          "reviewNotes": "not -center aligned vertically"
         },
         {
           "id": "infrastructure",
