@@ -34,14 +34,23 @@ const INDIVIDUAL_SIZES = {
   '@3x': 144,   // @3x
 };
 
-// Anchor points: most symbols are center-anchored (0.5).
+// Anchor points: most symbols are center-anchored.
 // Flags/poles are bottom-anchored, arrows anchor at tail.
+// anchor: Mapbox GL icon-anchor value
+// anchorOffset: [x, y] for RN MarkerView (0-1 range, [0,0]=top-left)
+const ANCHOR_MAP = {
+  'center':       [0.5, 0.5],
+  'bottom':       [0.5, 1],
+  'bottom-left':  [0, 1],
+  'bottom-right': [1, 1],
+  'top':          [0.5, 0],
+  'left':         [0, 0.5],
+  'right':        [1, 0.5],
+};
+
 const ANCHOR_OVERRIDES = {
   'command-post': { anchor: 'bottom-left' },
   'spot-ignition': { anchor: 'bottom' },
-  'slope-slight': { anchor: 'center' },
-  'slope-moderate': { anchor: 'center' },
-  'slope-steep': { anchor: 'center' },
 };
 
 async function collectSymbols() {
@@ -167,11 +176,13 @@ function generateMetadata(symbols) {
     const catSym = catalogSymbols[sym.id] || {};
     const override = ANCHOR_OVERRIDES[sym.id] || {};
 
+    const anchor = override.anchor || 'center';
     metadata[sym.id] = {
       category: sym.category,
       type: catSym.type || 'point',
       color: catSym.color || 'black',
-      anchor: override.anchor || 'center',
+      anchor,
+      anchorOffset: ANCHOR_MAP[anchor] || [0.5, 0.5],
     };
   }
 
