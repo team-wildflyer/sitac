@@ -81,6 +81,7 @@
     }
     .review-card.approved { border-color: var(--green); }
     .review-card.review { border-color: var(--amber); }
+    .review-card.needs-fix { border-color: var(--red); }
     .review-card.draft { border-color: var(--border); }
 
     .img-box {
@@ -109,6 +110,7 @@
     }
     .status-badge.draft { background: var(--border); color: var(--muted); }
     .status-badge.review { background: var(--amber); color: #000; }
+    .status-badge.needs-fix { background: var(--red); color: #fff; }
     .status-badge.approved { background: var(--green); color: #000; }
 
     .actions { display: flex; flex-direction: column; gap: 6px; min-width: 120px; }
@@ -120,7 +122,7 @@
     }
     .action-btn:hover { color: var(--text); }
     .action-btn.approve:hover, .action-btn.approve.selected { background: var(--green); border-color: var(--green); color: #fff; }
-    .action-btn.needs-work:hover, .action-btn.needs-work.selected { background: var(--red); border-color: var(--red); color: #fff; }
+    .action-btn.needs-fix:hover, .action-btn.needs-fix.selected { background: var(--red); border-color: var(--red); color: #fff; }
     .action-btn.set-review:hover, .action-btn.set-review.selected { background: var(--amber); border-color: var(--amber); color: #000; }
 
     .note-input {
@@ -158,6 +160,7 @@
   <button class="filter-btn active" data-filter="all">All <span class="badge" id="countAll">0</span></button>
   <button class="filter-btn" data-filter="draft">Draft <span class="badge" id="countDraft">0</span></button>
   <button class="filter-btn" data-filter="review">Review <span class="badge" id="countReview">0</span></button>
+  <button class="filter-btn" data-filter="needs-fix">Needs Fix <span class="badge" id="countNeedsFix">0</span></button>
   <button class="filter-btn" data-filter="approved">Approved <span class="badge" id="countApproved">0</span></button>
 </div>
 
@@ -298,10 +301,10 @@ function render() {
         <div class="actions">
           <button class="action-btn approve ${sym.status === 'approved' ? 'selected' : ''}"
             data-id="${sym.id}" data-action="approved">Approve</button>
+          <button class="action-btn needs-fix ${sym.status === 'needs-fix' ? 'selected' : ''}"
+            data-id="${sym.id}" data-action="needs-fix">Needs Fix</button>
           <button class="action-btn set-review ${sym.status === 'review' ? 'selected' : ''}"
             data-id="${sym.id}" data-action="review">Review</button>
-          <button class="action-btn needs-work ${sym.status === 'draft' ? 'selected' : ''}"
-            data-id="${sym.id}" data-action="draft">Draft</button>
         </div>
       `;
       reviewList.appendChild(card);
@@ -330,9 +333,10 @@ function render() {
 function updateCounts() {
   const all = allSymbols();
   const total = all.length;
-  let draft = 0, review = 0, approved = 0;
+  let draft = 0, review = 0, needsFix = 0, approved = 0;
   all.forEach(s => {
     if (s.status === 'approved') approved++;
+    else if (s.status === 'needs-fix') needsFix++;
     else if (s.status === 'review') review++;
     else draft++;
   });
@@ -340,6 +344,7 @@ function updateCounts() {
   document.getElementById('countAll').textContent = total;
   document.getElementById('countDraft').textContent = draft;
   document.getElementById('countReview').textContent = review;
+  document.getElementById('countNeedsFix').textContent = needsFix;
   document.getElementById('countApproved').textContent = approved;
   document.getElementById('progressText').textContent = `${approved} / ${total} approved`;
   document.getElementById('progressFill').style.width = (approved / total * 100).toFixed(0) + '%';
