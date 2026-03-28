@@ -1,0 +1,12 @@
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <line x1="8" y1="40" x2="44" y2="28" stroke="#ED1C24" stroke-width="2"/>
+  <line x1="8" y1="40" x2="46" y2="40" stroke="#ED1C24" stroke-width="2"/>
+  <line x1="8" y1="40" x2="44" y2="52" stroke="#ED1C24" stroke-width="2"/>
+  <circle cx="8" cy="40" r="3" fill="#ED1C24"/>
+  <!-- Top circle: FILLED (crown) -->
+  <circle cx="44" cy="28" r="4.5" fill="#ED1C24" stroke="#ED1C24" stroke-width="1.5"/>
+  <!-- Middle circle: FILLED (surface) -->
+  <circle cx="46" cy="40" r="4.5" fill="#ED1C24" stroke="#ED1C24" stroke-width="1.5"/>
+  <!-- Bottom circle: outline only -->
+  <circle cx="44" cy="52" r="4.5" fill="white" stroke="#ED1C24" stroke-width="1.5"/>
+</svg>

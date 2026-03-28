@@ -2,18 +2,18 @@
   <!-- Three lines from origin, middle line horizontal, ±15° spread -->
   <!-- Origin at (8, 40), lines ~44px long -->
   <!-- Top line: -15° → (50, 28) -->
-  <line x1="8" y1="40" x2="50" y2="28" stroke="#ED1C24" stroke-width="2"/>
+  <line x1="8" y1="40" x2="44" y2="28" stroke="#ED1C24" stroke-width="2"/>
   <!-- Middle line: horizontal → (52, 40) -->
-  <line x1="8" y1="40" x2="52" y2="40" stroke="#ED1C24" stroke-width="2"/>
+  <line x1="8" y1="40" x2="46" y2="40" stroke="#ED1C24" stroke-width="2"/>
   <!-- Bottom line: +15° → (50, 52) -->
-  <line x1="8" y1="40" x2="50" y2="52" stroke="#ED1C24" stroke-width="2"/>
+  <line x1="8" y1="40" x2="44" y2="52" stroke="#ED1C24" stroke-width="2"/>
 
   <!-- Origin dot -->
   <circle cx="8" cy="40" r="3" fill="#ED1C24"/>
   <!-- Top circle: outline only -->
-  <circle cx="50" cy="28" r="4.5" fill="white" stroke="#ED1C24" stroke-width="1.5"/>
+  <circle cx="44" cy="28" r="4.5" fill="white" stroke="#ED1C24" stroke-width="1.5"/>
   <!-- Middle circle: outline only -->
-  <circle cx="52" cy="40" r="4.5" fill="white" stroke="#ED1C24" stroke-width="1.5"/>
+  <circle cx="46" cy="40" r="4.5" fill="white" stroke="#ED1C24" stroke-width="1.5"/>
   <!-- Bottom circle: FILLED (ground fire) -->
-  <circle cx="50" cy="52" r="4.5" fill="#ED1C24" stroke="#ED1C24" stroke-width="1.5"/>
+  <circle cx="44" cy="52" r="4.5" fill="#ED1C24" stroke="#ED1C24" stroke-width="1.5"/>
 </svg>

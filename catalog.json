@@ -174,8 +174,8 @@
           "description": "Circle divided into quarters; two vertical quarters blue, two horizontal quarters white.",
           "emsiCode": "/FAC/WATFIR",
           "file": "water-points/water-helicopter",
-          "status": "review",
-          "reviewNotes": "the problem with is that the blue quarters are weird: they have an arched inset - I suspect that the 'arch' that should clip the inner blue triangle to match exactly the blue outer is arched in the wrong direction. (e.g.  for the top right blue quadrant, the line goes down first towards middle then to the right, rather than first towards the right then ending with vertical. "
+          "status": "approved",
+          "reviewNotes": "Nice!"
         },
         {
           "id": "water-airplane",
@@ -218,8 +218,8 @@
           "description": "Black rectangle hanging from an oblique line. Cable car, overhead wires, ropeway, cableway.",
           "emsiCode": "/DGR/OBSGEN",
           "file": "sensitive-points/obstacle-horizontal",
-          "status": "draft",
-          "reviewNotes": ""
+          "status": "needs-fix",
+          "reviewNotes": "this is almost right: this should depict a cable car. the angle of the line should be reduce (now its like 135, should be 120 degrees) and a new line should be added to connect the line to the square (depicting the line that the cable car hangs on, onto the main cable). also the square should be slightly wider "
         },
         {
           "id": "obstacle-vertical",
@@ -230,8 +230,8 @@
           "description": "Open isosceles triangle with bold dot at bottom. Poles, towers, antennas, cranes, wind turbines.",
           "emsiCode": "/DGR/OBSGEN",
           "file": "sensitive-points/obstacle-vertical",
-          "status": "draft",
-          "reviewNotes": ""
+          "status": "needs-fix",
+          "reviewNotes": "almost right: the bottom vertex should be removed"
         },
         {
           "id": "danger-fire",
@@ -252,8 +252,8 @@
           "color": "black",
           "description": "Black triangle apex-down with container placeholder (X). Use G for Gas, E for Electric.",
           "file": "sensitive-points/sensitive-generic",
-          "status": "draft",
-          "reviewNotes": ""
+          "status": "needs-fix",
+          "reviewNotes": "this one needs to be empty and Text must appear where the X is (e.g. G and E) - can make 2 different dedicated icons for them"
         },
         {
           "id": "sensitive-cbrn",
@@ -264,8 +264,8 @@
           "description": "Orange triangle apex-down with container. C=Chemical, B=Biological, R=Radiological, N=Nuclear.",
           "emsiCode": "/DGR/CHM, /DGR/RAD, /DGR/BIO, /DGR/NUKCNL",
           "file": "sensitive-points/sensitive-cbrn",
-          "status": "draft",
-          "reviewNotes": ""
+          "status": "needs-fix",
+          "reviewNotes": "this one needs to be empty and Text must appear where the X is (e.g. C = chemical) - can make 4 different dedicated icons for them"
         },
         {
           "id": "sensitive-fire",
@@ -286,7 +286,7 @@
           "color": "green",
           "description": "Green solid-fill triangle apex-down.",
           "file": "sensitive-points/sensitive-human",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -297,7 +297,7 @@
           "color": "green",
           "description": "Triangle apex-down with diagonal green and white stripe pattern fill. Wildland-urban interface.",
           "file": "sensitive-points/sensitive-wui",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         }
       ]
@@ -415,7 +415,7 @@
           "description": "Green rectangle with container text 'HEALTH'. Health care/rescue/ambulance.",
           "emsiCode": "/VEH/EMG",
           "file": "resources-means/health-services",
-          "status": "draft",
+          "status": "needs-fix",
           "reviewNotes": "font should be smaller (now exact fit with the box, we need like 4 px margin) "
         },
         {
@@ -431,8 +431,8 @@
           "description": "Rectangle with two triangles (bowtie) connected at apexes horizontally, text NAME below. For airplanes.",
           "emsiCode": "/VEH/AIR",
           "file": "resources-means/aerial-airplane",
-          "status": "review",
-          "reviewNotes": "question to Claude: these icons need a dynamic text. NAME should be e.g. PH-TLS. Any idea how we can accommodate this in our lib ? I think at least we should make a new symbol that does NOT hard-code any text beneath but spatially accommodates it? "
+          "status": "approved",
+          "reviewNotes": ""
         },
         {
           "id": "aerial-helicopter",
@@ -447,7 +447,7 @@
           "description": "Rectangle with two triangles (bowtie) connected at apexes horizontally, text NAME below. For helicopters.",
           "emsiCode": "/VEH/AIR/HEL",
           "file": "resources-means/aerial-helicopter",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -463,8 +463,8 @@
           "description": "Circle with 'TP' text, horizontal arrows. Bottom half colored black when active.",
           "emsiCode": "/GEN/TRSTRT",
           "file": "resources-means/transit-point",
-          "status": "review",
-          "reviewNotes": "not -center aligned vertically"
+          "status": "approved",
+          "reviewNotes": ""
         },
         {
           "id": "infrastructure",
@@ -489,7 +489,150 @@
             "RET"
           ],
           "file": "resources-means/infrastructure",
-          "status": "draft",
+          "status": "approved",
+          "reviewNotes": "Separate SVGs generated per infrastructure code (infrastructure-mmp, -vmp, etc.). Consumer uses sitac_symbol: infrastucture-{code}."
+        },
+        {
+          "id": "infrastructure-mmp",
+          "name": "Infrastructure: Mobile Medical Post",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Mobile Medical Post (MMP).",
+          "file": "resources-means/infrastructure-mmp",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-vmp",
+          "name": "Infrastructure: Veterinary Medical Post",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Veterinary Medical Post (VMP).",
+          "file": "resources-means/infrastructure-vmp",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-mh",
+          "name": "Infrastructure: Makeshift Hospital",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Makeshift Hospital (MH).",
+          "file": "resources-means/infrastructure-mh",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-hsp",
+          "name": "Infrastructure: Hospital",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Hospital (HSP).",
+          "file": "resources-means/infrastructure-hsp",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-mor",
+          "name": "Infrastructure: Mortuary",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Mortuary (MOR).",
+          "file": "resources-means/infrastructure-mor",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-vet",
+          "name": "Infrastructure: Veterinary",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Veterinary (VET).",
+          "file": "resources-means/infrastructure-vet",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-rest",
+          "name": "Infrastructure: Rest area",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Rest area (REST).",
+          "file": "resources-means/infrastructure-rest",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-p",
+          "name": "Infrastructure: Parking",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Parking (P).",
+          "file": "resources-means/infrastructure-p",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-mec",
+          "name": "Infrastructure: Mechanical support",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Mechanical support (MEC).",
+          "file": "resources-means/infrastructure-mec",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-oil",
+          "name": "Infrastructure: Fuel/oil point",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Fuel/oil point (OIL).",
+          "file": "resources-means/infrastructure-oil",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-elec",
+          "name": "Infrastructure: Electrical supply",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Electrical supply (ELEC).",
+          "file": "resources-means/infrastructure-elec",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-foam",
+          "name": "Infrastructure: Foam supply",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Foam supply (FOAM).",
+          "file": "resources-means/infrastructure-foam",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "infrastructure-ret",
+          "name": "Infrastructure: Retardant supply",
+          "cwaSection": "5.4.4.2.7",
+          "type": "point",
+          "color": "black",
+          "description": "Infrastructure point — Retardant supply (RET).",
+          "file": "resources-means/infrastructure-ret",
+          "status": "approved",
           "reviewNotes": ""
         }
       ]
@@ -564,7 +707,7 @@
           "color": "red",
           "description": "Red polygon with pattern of red parallel lines (or solid red). Continuous flaming combustion in wind direction.",
           "file": "fire-evolution/fire-front",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -575,7 +718,7 @@
           "color": "black",
           "description": "Arrow with 1 short line at tail, km/h label on top.",
           "file": "fire-evolution/wind-weak",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -586,7 +729,7 @@
           "color": "black",
           "description": "Arrow with 2 short lines at tail, km/h label on top.",
           "file": "fire-evolution/wind-moderate",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -597,7 +740,7 @@
           "color": "black",
           "description": "Arrow with 3 short lines at tail, km/h label on top.",
           "file": "fire-evolution/wind-strong",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": "almost right -  in the actual spec the middle line is horizontal (here the bottom line is horizontal)"
         },
         {
@@ -608,8 +751,8 @@
           "color": "red",
           "description": "Three lines from one point at ~15° apart. Small circle at end of each line; only bottom circle is red/filled.",
           "file": "fire-evolution/fire-type-ground",
-          "status": "review",
-          "reviewNotes": "almost right -  in the actual spec the middle line is horizontal (here the bottom line is horizontal) -"
+          "status": "needs-fix",
+          "reviewNotes": ""
         },
         {
           "id": "fire-type-surface",
@@ -619,8 +762,8 @@
           "color": "red",
           "description": "Same as ground fire but middle circle is also red/filled.",
           "file": "fire-evolution/fire-type-surface",
-          "status": "review",
-          "reviewNotes": "almost right -  in the actual spec the middle line is horizontal (here the bottom line is horizontal) - ALSO this is a Surface fire so only the middle should be coloured so in reality we need more icons for surface + ground fire (bottom + middle point filled). "
+          "status": "needs-fix",
+          "reviewNotes": ""
         },
         {
           "id": "fire-type-crown",
@@ -630,8 +773,52 @@
           "color": "red",
           "description": "Same as surface fire but top circle is also red/filled (all three circles filled).",
           "file": "fire-evolution/fire-type-crown",
-          "status": "review",
-          "reviewNotes": "this is wrong, same issues as surface and ground, ONLY top should be filled for ONLY crown, 3 red dots mean surface + crown +ground are participating in the fire"
+          "status": "needs-fix",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-type-ground-surface",
+          "name": "Ground + surface fire",
+          "cwaSection": "5.4.6.4",
+          "type": "point",
+          "color": "red",
+          "description": "Middle and bottom circles filled; top circle outline only.",
+          "file": "fire-evolution/fire-type-ground-surface",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-type-ground-crown",
+          "name": "Ground + crown fire",
+          "cwaSection": "5.4.6.5",
+          "type": "point",
+          "color": "red",
+          "description": "Top and bottom circles filled; middle circle outline only.",
+          "file": "fire-evolution/fire-type-ground-crown",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-type-surface-crown",
+          "name": "Surface + crown fire",
+          "cwaSection": "5.4.6.6",
+          "type": "point",
+          "color": "red",
+          "description": "Top and middle circles filled; bottom circle outline only.",
+          "file": "fire-evolution/fire-type-surface-crown",
+          "status": "approved",
+          "reviewNotes": ""
+        },
+        {
+          "id": "fire-type-all",
+          "name": "Ground + surface + crown fire",
+          "cwaSection": "5.4.6.7",
+          "type": "point",
+          "color": "red",
+          "description": "All three circles filled.",
+          "file": "fire-evolution/fire-type-all",
+          "status": "approved",
+          "reviewNotes": ""
         }
       ]
     },
@@ -653,7 +840,7 @@
           ],
           "description": "Circle with blue outline. Dashed for planned, solid for ongoing.",
           "file": "firefighting-actions/aerial-water-heli",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -668,7 +855,7 @@
           ],
           "description": "Circle with red outline and diagonal red stripe pattern. Dashed for planned, solid for ongoing.",
           "file": "firefighting-actions/aerial-retardant-heli",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -683,7 +870,7 @@
           ],
           "description": "Ellipse with blue outline. Dashed for planned, solid for ongoing.",
           "file": "firefighting-actions/aerial-water-plane",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -698,7 +885,7 @@
           ],
           "description": "Ellipse with red outline and diagonal red stripe pattern. Dashed for planned, solid for ongoing.",
           "file": "firefighting-actions/aerial-retardant-plane",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -714,7 +901,7 @@
           "description": "Red double elbow arrow (flag shape). Dashed for planned, solid for ongoing.",
           "emsiCode": "/INT/RECCE",
           "file": "firefighting-actions/recon",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -729,7 +916,7 @@
           ],
           "description": "Continuous triangles in a row. Red outline for planned, red solid fill for ongoing.",
           "file": "firefighting-actions/line-defence",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -744,7 +931,7 @@
           ],
           "description": "Continuous triangles forming a circle. Red outline for planned, red solid fill for ongoing.",
           "file": "firefighting-actions/perimeter-defence",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -759,7 +946,7 @@
           ],
           "description": "Three elbow arrows from same point. Red, dashed for planned, solid for ongoing.",
           "file": "firefighting-actions/containment-attack",
-          "status": "draft",
+          "status": "approved",
           "reviewNotes": ""
         },
         {
@@ -859,8 +1046,8 @@
           "description": "Green arrow. Single arrowhead for planned, double arrowheads for active.",
           "emsiCode": "/GEN/SAFERT",
           "file": "evacuation/escape-route",
-          "status": "draft",
-          "reviewNotes": "NOT good enough "
+          "status": "needs-fix",
+          "reviewNotes": ""
         },
         {
           "id": "safe-zone",

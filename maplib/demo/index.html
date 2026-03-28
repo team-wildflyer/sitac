@@ -22,6 +22,17 @@
       align-items: center; font-size: 12px; color: #333;
     }
     .legend img { width: 24px; height: 24px; }
+
+    .toggle-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 10px; padding: 5px 10px; border-radius: 6px;
+      border: 1px solid #ccc; background: #f5f5f5;
+      font-size: 12px; cursor: pointer; color: #333;
+    }
+    .toggle-btn.active { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+    .toggle-btn .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+    }
   </style>
 </head>
 <body>
@@ -30,11 +41,14 @@
     <h2>SITAC Demo: Wildfire Scenario</h2>
     <p>Hypothetical wildfire incident near Mt. Parnitha, Greece, showing SITAC symbology on MapLibre GL JS.</p>
     <div class="legend" id="legend"></div>
+    <button class="toggle-btn active" id="toggleNames" onclick="toggleNames()">
+      <span class="dot"></span> Descriptive labels
+    </button>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
   <script>
-    const SPRITE_BASE = '/maplib/sprites/sitac';
+    const SPRITE_BASE = '../sprites/sitac';
 
     // Load SITAC sprites into a MapLibre map
     async function addSitacSprites(map) {
@@ -78,36 +92,53 @@
       }
     };
 
+    // sitac_label = identifier/callsign per spec (part of the symbol, always shown)
+    // sitac_name  = human-readable description (explanatory, toggleable)
     const scenarioPoints = {
       type: 'FeatureCollection',
       features: [
-        { type: 'Feature', properties: { sitac_symbol: 'ignition-point', label: 'Ignition point' },
+        { type: 'Feature', properties: { sitac_symbol: 'ignition-point', sitac_name: 'Ignition point' },
           geometry: { type: 'Point', coordinates: [23.725, 38.170] } },
-        { type: 'Feature', properties: { sitac_symbol: 'command-post', label: 'Command Post' },
+        // Fire type combinations — all 7
+        { type: 'Feature', properties: { sitac_symbol: 'fire-type-ground', sitac_name: 'Ground fire' },
+          geometry: { type: 'Point', coordinates: [23.712, 38.167] } },
+        { type: 'Feature', properties: { sitac_symbol: 'fire-type-surface', sitac_name: 'Surface fire' },
+          geometry: { type: 'Point', coordinates: [23.719, 38.172] } },
+        { type: 'Feature', properties: { sitac_symbol: 'fire-type-crown', sitac_name: 'Crown fire' },
+          geometry: { type: 'Point', coordinates: [23.726, 38.178] } },
+        { type: 'Feature', properties: { sitac_symbol: 'fire-type-ground-surface', sitac_name: 'Ground + surface fire' },
+          geometry: { type: 'Point', coordinates: [23.733, 38.175] } },
+        { type: 'Feature', properties: { sitac_symbol: 'fire-type-ground-crown', sitac_name: 'Ground + crown fire' },
+          geometry: { type: 'Point', coordinates: [23.739, 38.170] } },
+        { type: 'Feature', properties: { sitac_symbol: 'fire-type-surface-crown', sitac_name: 'Surface + crown fire' },
+          geometry: { type: 'Point', coordinates: [23.734, 38.163] } },
+        { type: 'Feature', properties: { sitac_symbol: 'fire-type-all', sitac_name: 'Ground + surface + crown fire' },
+          geometry: { type: 'Point', coordinates: [23.722, 38.163] } },
+        { type: 'Feature', properties: { sitac_symbol: 'command-post', sitac_name: 'Command Post' },
           geometry: { type: 'Point', coordinates: [23.695, 38.160] } },
-        { type: 'Feature', properties: { sitac_symbol: 'water-ground', label: 'Water point (ground)' },
+        { type: 'Feature', properties: { sitac_symbol: 'water-ground', sitac_name: 'Water (ground)' },
           geometry: { type: 'Point', coordinates: [23.700, 38.168] } },
-        { type: 'Feature', properties: { sitac_symbol: 'water-ground', label: 'Water point (ground)' },
+        { type: 'Feature', properties: { sitac_symbol: 'water-ground', sitac_name: 'Water (ground)' },
           geometry: { type: 'Point', coordinates: [23.752, 38.165] } },
-        { type: 'Feature', properties: { sitac_symbol: 'sensitive-fire', label: 'Fire sensitive area' },
+        { type: 'Feature', properties: { sitac_symbol: 'sensitive-fire', sitac_name: 'Fire sensitive area' },
           geometry: { type: 'Point', coordinates: [23.750, 38.178] } },
-        { type: 'Feature', properties: { sitac_symbol: 'sensitive-human', label: 'Settlement at risk' },
+        { type: 'Feature', properties: { sitac_symbol: 'sensitive-human', sitac_name: 'Settlement at risk' },
           geometry: { type: 'Point', coordinates: [23.755, 38.170] } },
-        { type: 'Feature', properties: { sitac_symbol: 'ground-unit', label: 'Unit Alpha' },
+        { type: 'Feature', properties: { sitac_symbol: 'ground-unit', sitac_label: 'Unit Alpha', sitac_name: 'Ground unit' },
           geometry: { type: 'Point', coordinates: [23.715, 38.190] } },
-        { type: 'Feature', properties: { sitac_symbol: 'ground-group', label: 'Group Bravo' },
+        { type: 'Feature', properties: { sitac_symbol: 'ground-group', sitac_label: 'Group Bravo', sitac_name: 'Ground group' },
           geometry: { type: 'Point', coordinates: [23.740, 38.155] } },
-        { type: 'Feature', properties: { sitac_symbol: 'aerial-helicopter', label: 'HELI S64' },
+        { type: 'Feature', properties: { sitac_symbol: 'aerial-helicopter', sitac_label: 'CAN S-64', sitac_name: 'Aerial (rotary wing)' },
           geometry: { type: 'Point', coordinates: [23.710, 38.155] } },
-        { type: 'Feature', properties: { sitac_symbol: 'anchor-point', label: 'Safety line' },
+        { type: 'Feature', properties: { sitac_symbol: 'anchor-point', sitac_name: 'Anchor point' },
           geometry: { type: 'Point', coordinates: [23.745, 38.190] } },
-        { type: 'Feature', properties: { sitac_symbol: 'evacuation', label: 'Evacuation zone' },
+        { type: 'Feature', properties: { sitac_symbol: 'evacuation', sitac_name: 'Evacuation zone' },
           geometry: { type: 'Point', coordinates: [23.760, 38.165] } },
-        { type: 'Feature', properties: { sitac_symbol: 'safe-zone', label: 'Safe zone' },
+        { type: 'Feature', properties: { sitac_symbol: 'safe-zone', sitac_name: 'Safe zone' },
           geometry: { type: 'Point', coordinates: [23.770, 38.158] } },
-        { type: 'Feature', properties: { sitac_symbol: 'wind-moderate', label: 'Wind 25 km/h NE' },
+        { type: 'Feature', properties: { sitac_symbol: 'wind-moderate', sitac_label: '25 km/h', sitac_name: 'Wind (moderate)', sitac_bearing: 45 },
           geometry: { type: 'Point', coordinates: [23.760, 38.190] } },
-        { type: 'Feature', properties: { sitac_symbol: 'road-closed', label: 'Road closed' },
+        { type: 'Feature', properties: { sitac_symbol: 'road-closed', sitac_name: 'Road closed' },
           geometry: { type: 'Point', coordinates: [23.735, 38.195] } },
       ]
     };
@@ -134,7 +165,7 @@
         paint: { 'line-color': '#ED1C24', 'line-width': 2.5 }
       });
 
-      // SITAC symbols
+      // SITAC symbols — Layer 1: icon + identifier label (sitac_label, always on, tight)
       map.addSource('sitac-points', { type: 'geojson', data: scenarioPoints });
       map.addLayer({
         id: 'sitac-symbols', type: 'symbol', source: 'sitac-points',
@@ -142,15 +173,41 @@
           'icon-image': ['get', 'sitac_symbol'],
           'icon-size': 0.6,
           'icon-allow-overlap': true,
-          'text-field': ['get', 'label'],
-          'text-font': ['Open Sans Regular'],
+          'icon-rotate': ['coalesce', ['get', 'sitac_bearing'], 0],
+          'icon-rotation-alignment': 'map',
+          // identifier label: only shown when sitac_label is present
+          'text-field': ['coalesce', ['get', 'sitac_label'], ''],
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
           'text-size': 11,
-          'text-offset': [0, 1.8],
+          'text-offset': [0, 0.84],  // tight — just below the icon
+          'text-anchor': 'top',
+          'text-allow-overlap': true,
+        },
+        paint: {
+          'text-color': '#222',
+          'text-halo-color': '#fff',
+          'text-halo-width': 1.5,
+        }
+      });
+
+      // Layer 2: descriptive names (sitac_name, toggleable)
+      map.addLayer({
+        id: 'sitac-names', type: 'symbol', source: 'sitac-points',
+        layout: {
+          'text-field': ['coalesce', ['get', 'sitac_name'], ''],
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-size': 10,
+          // offset below the identifier label (if present) or tight to icon (if not)
+          'text-offset': [
+            'case', ['has', 'sitac_label'],
+            ['literal', [0, 2.6]],   // below identifier label
+            ['literal', [0, 1.4]],   // directly below icon
+          ],
           'text-anchor': 'top',
           'text-optional': true,
         },
         paint: {
-          'text-color': '#333',
+          'text-color': '#666',
           'text-halo-color': '#fff',
           'text-halo-width': 1.5,
         }
@@ -159,9 +216,11 @@
       // Click popup
       map.on('click', 'sitac-symbols', (e) => {
         const props = e.features[0].properties;
+        const title = props.sitac_name || props.sitac_symbol;
+        const sub = props.sitac_label ? `<em>${props.sitac_label}</em><br>` : '';
         new maplibregl.Popup({ offset: 15 })
           .setLngLat(e.lngLat)
-          .setHTML(`<strong>${props.label}</strong><br><code>${props.sitac_symbol}</code>`)
+          .setHTML(`<strong>${title}</strong><br>${sub}<code>${props.sitac_symbol}</code>`)
           .addTo(map);
       });
       map.on('mouseenter', 'sitac-symbols', () => map.getCanvas().style.cursor = 'pointer');
@@ -169,6 +228,14 @@
 
       buildLegend();
     });
+
+    let namesVisible = true;
+    function toggleNames() {
+      namesVisible = !namesVisible;
+      map.setLayoutProperty('sitac-names', 'visibility', namesVisible ? 'visible' : 'none');
+      const btn = document.getElementById('toggleNames');
+      btn.classList.toggle('active', namesVisible);
+    }
 
     function buildLegend() {
       const legend = document.getElementById('legend');
@@ -188,7 +255,7 @@
         ['road-closed', 'Road closed'],
       ];
       items.forEach(([id, label]) => {
-        legend.innerHTML += `<img src="/symbols/svg/${catMap[id]}/${id}.svg" alt="${id}"><span>${label}</span>`;
+        legend.innerHTML += `<img src="../../symbols/svg/${catMap[id]}/${id}.svg" alt="${id}"><span>${label}</span>`;
       });
     }
   </script>
